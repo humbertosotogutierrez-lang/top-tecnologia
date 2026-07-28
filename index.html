@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Tecnologías del Momento</title>
+    <style>
+        /* ==================== PALETA DE COLORES ====================
+       #0B0909 : Fondo Principal / Oscuro
+       #2E4540 : Tarjetas / Secciones Secundarias
+       #408175 : Destacados / Botones / Bordes
+       #B5B9F0 : Textos Destacados / Títulos / Detalles
+    ============================================================ */
+
+        :root {
+            --bg-dark: #0B0909;
+            --surface-dark: #121615;
+            --card-bg: #1c2b28;
+            --primary-teal: #2E4540;
+            --accent-teal: #408175;
+            --accent-lavender: #B5B9F0;
+            --text-light: #f0f2f5;
+            --text-muted: #a0acab;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- Encabezado / Navbar --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background-color: rgba(11, 9, 9, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(64, 129, 117, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-lavender);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-teal);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-lavender);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-teal);
+            color: var(--accent-lavender);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent-teal);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: var(--text-light);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent-lavender);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: var(--bg-dark);
+            font-weight: 700;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-lavender);
+            transform: translateY(-2px);
+        }
+
+        /* --- Grid Top 10 --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--accent-lavender);
+            margin-bottom: 3rem;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .tech-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(64, 129, 117, 0.2);
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-lavender);
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-teal);
+        }
+
+        .card-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-lavender);
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+
+        .tech-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: var(--surface-dark);
+            border-top: 1px solid rgba(64, 129, 117, 0.2);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer p span {
+            color: var(--accent-lavender);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="logo">TECH<span>RADAR</span></div>
+        <nav>
+            <a href="#top10">Top 10</a>
+            <a href="#about">Acerca de</a>
+        </nav>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <span class="badge">Tendencias Tecnológicas</span>
+        <h1>Las 10 Tecnologías que Están Transformando el Mundo</h1>
+        <p>Un recorrido por los avances más disruptivos e innovadores que lideran la transformación digital en la
+            actualidad.</p>
+        <a href="#top10" class="cta-btn">Explorar Ranking</a>
+    </section>
+
+    <!-- Contenido Principal: Grid con el Top 10 -->
+    <main class="container" id="top10">
+        <h2 class="section-title">El Ranking Actual</h2>
+        <div class="tech-grid">
+
+            <div class="tech-card">
+                <div class="card-number">01</div>
+                <h3>Inteligencia Artificial y Agentes Autónomos</h3>
+                <p>Sistemas capaces de razonar, ejecutar flujos de trabajo complejos e interactuar de forma adaptativa
+                    sin intervención humana constante.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">02</div>
+                <h3>Computación Cuántica</h3>
+                <p>Procesamiento de información mediante cúbits que permite resolver problemas criptográficos y de
+                    simulación molecular a velocidad exponencial.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">03</div>
+                <h3>Computación Espacial y Realidad Extendida (XR)</h3>
+                <p>Interfaces que fusionan el entorno físico con entornos digitales 3D para una interacción
+                    hombre-máquina inmersiva.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">04</div>
+                <h3>Energías Limpias y Baterías de Alta Densidad</h3>
+                <p>Innovaciones en baterías de estado sólido y fusión nuclear comercial para sostener la demanda
+                    energética global.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">05</div>
+                <h3>Biotecnología y Edición Genética (CRISPR)</h3>
+                <p>Herramientas avanzadas para la modificación precisa del ADN, medicina personalizada y tratamiento de
+                    enfermedades hereditarias.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">06</div>
+                <h3>Robótica Avanzada y Sistemas Autónomos</h3>
+                <p>Robots humanoides y vehículos autónomos impulsados por visión computacional profunda para logística e
+                    industria.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">07</div>
+                <h3>Ciberseguridad Post-Cuántica</h3>
+                <p>Protocolos de encriptación diseñados para resistir la capacidad de cómputo de la nueva generación de
+                    ordenadores cuánticos.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">08</div>
+                <h3>Edge Computing (Procesamiento en la Periferia)</h3>
+                <p>Procesamiento de datos directamente en el dispositivo de origen para reducir latencia e impulsar el
+                    Internet de las Cosas (IoT).</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">09</div>
+                <h3>Nanotecnología y Materiales Inteligentes</h3>
+                <p>Desarrollo de grafeno y metamateriales autorreparables para electrónica flexible, salud y
+                    construcción sustentable.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="card-number">10</div>
+                <h3>Neurotecnología e Interfaces Cerebro-Computadora</h3>
+                <p>Dispositivos que conectan la actividad neuronal directamente con hardware externo para restauración
+                    sensorial y control informático.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; Landing Page creada con la paleta de colores personalizada <span>#0B0909</span>, <span>#2E4540</span>,
+            <span>#408175</span> y <span>#B5B9F0</span>.</p>
+    </footer>
+
+</body>
+
+</html>
